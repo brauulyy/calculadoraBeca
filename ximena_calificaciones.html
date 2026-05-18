@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Calificaciones ✨ Ximena</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f4a7c3;
+    --pink-light: #fce4ef;
+    --pink-deep: #e07ba0;
+    --rose: #f9d0de;
+    --mauve: #c9a0c2;
+    --mauve-light: #ecdff0;
+    --cream: #fdf6f0;
+    --gold: #d4a574;
+    --gold-light: #f7e8d8;
+    --text: #3d2535;
+    --text-muted: #8a6070;
+    --white: #ffffff;
+    --shadow: rgba(200, 100, 140, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated floral background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(244, 167, 195, 0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 10%, rgba(201, 160, 194, 0.15) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 90%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 70%, rgba(244, 167, 195, 0.12) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    font-size: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatPetal linear infinite;
+  }
+
+  @keyframes floatPetal {
+    0% { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* Welcome screen */
+  #welcome-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #fce4ef 0%, #ecdff0 50%, #fdf6f0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  #welcome-screen.fade-out {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+  }
+
+  .welcome-hearts {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    animation: heartPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--pink-deep);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    animation: slideUp 0.8s ease both;
+  }
+
+  .welcome-sub {
+    font-size: 1.2rem;
+    color: var(--mauve);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    animation: slideUp 0.8s 0.2s ease both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .welcome-btn {
+    background: linear-gradient(135deg, var(--pink-deep), var(--mauve));
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    animation: slideUp 0.8s 0.4s ease both;
+    box-shadow: 0 8px 30px rgba(224, 123, 160, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .welcome-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(224, 123, 160, 0.55);
+  }
+
+  .welcome-deco {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.15;
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .wd1 { top: 8%; left: 5%; font-size: 5rem; animation-duration: 25s; }
+  .wd2 { bottom: 10%; right: 5%; font-size: 3.5rem; animation-duration: 18s; animation-direction: reverse; }
+  .wd3 { top: 40%; right: 3%; font-size: 2.5rem; animation-duration: 30s; }
+  .wd4 { bottom: 25%; left: 3%; font-size: 3rem; animation-duration: 22s; animation-direction: reverse; }
+
+  /* Main app */
+  #app {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  .app-header {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+    animation: slideUp 0.6s ease both;
+  }
+
+  .app-header .emoji-row {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--pink-deep);
+    margin-bottom: 0.25rem;
+  }
+
+  .app-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Summary cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .summary-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: 0 4px 20px var(--shadow);
+    border: 1.5px solid rgba(244, 167, 195, 0.2);
+    transition: transform 0.2s;
+    animation: popIn 0.5s ease both;
+  }
+
+  .summary-card:hover { transform: translateY(-4px); }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .summary-card .icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
+  .summary-card .label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .summary-card .value { font-size: 1.8rem; font-weight: 700; color: var(--text); margin-top: 0.2rem; }
+  .summary-card .value.good { color: #5cb85c; }
+  .summary-card .value.warn { color: #e8a020; }
+  .summary-card .value.bad { color: #d9534f; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1.5rem 0 1rem;
+    background: var(--pink-light);
+    border-radius: 16px;
+    padding: 0.4rem;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 0.65rem 1rem;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s;
+    font-weight: 500;
+  }
+
+  .tab-btn.active {
+    background: var(--white);
+    color: var(--pink-deep);
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Materia card */
+  .materia-card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    border: 1.5px solid rgba(244, 167, 195, 0.15);
+    transition: box-shadow 0.2s;
+    animation: slideUp 0.4s ease both;
+  }
+
+  .materia-card:hover { box-shadow: 0 8px 30px rgba(200, 100, 140, 0.22); }
+
+  .materia-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .materia-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .materia-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .materia-tipo {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .tipo-teorica { background: var(--mauve-light); color: var(--mauve); }
+  .tipo-practica { background: var(--gold-light); color: var(--gold); }
+
+  .ponderaciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .pond-item {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 0.85rem;
+    text-align: center;
+    border: 1px solid rgba(244, 167, 195, 0.2);
+  }
+
+  .pond-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .pond-pct {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .pond-input {
+    width: 100%;
+    padding: 0.45rem 0.5rem;
+    border: 1.5px solid rgba(244, 167, 195, 0.35);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .pond-input:focus { border-color: var(--pink-deep); box-shadow: 0 0 0 3px rgba(224, 123, 160, 0.1); }
+  .pond-input:invalid { border-color: #d9534f; }
+
+  .resultado-bar-wrap {
+    margin-top: 1rem;
+    background: var(--pink-light);
+    border-radius: 30px;
+    padding: 0.85rem 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .resultado-label { font-size: 0.8rem; color: var(--text-muted); }
+
+  .bar-track {
+    flex: 1;
+    min-width: 100px;
+    height: 10px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 30px;
+    transition: width 0.6s ease;
+    background: linear-gradient(90deg, var(--pink), var(--pink-deep));
+  }
+
+  .resultado-val {
+    font-size: 1.3rem;
+    font-weight: 700;
+    min-width: 45px;
+    text-align: right;
+  }
+
+  .chip {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .chip-ok { background: #e6f4ea; color: #2e7d32; }
+  .chip-warn { background: #fff3cd; color: #856404; }
+  .chip-bad { background: #fde8e8; color: #c62828; }
+
+  /* Calculadora section */
+  .calc-wrap {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    border: 1.5px solid rgba(244, 167, 195, 0.15);
+  }
+
+  .calc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--pink-deep);
+    margin-bottom: 0.25rem;
+  }
+
+  .calc-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+  .calc-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .calc-row label {
+    flex: 1;
+    min-width: 140px;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .calc-row input[type=number] {
+    width: 90px;
+    padding: 0.5rem 0.7rem;
+    border: 1.5px solid rgba(244, 167, 195, 0.4);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .calc-row input[type=number]:focus { border-color: var(--pink-deep); }
+
+  .calc-result-box {
+    background: var(--pink-light);
+    border-radius: 16px;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    border: 1.5px solid rgba(244, 167, 195, 0.3);
+  }
+
+  .calc-result-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+  .calc-result-big { font-size: 2.2rem; font-weight: 700; color: var(--pink-deep); }
+
+  .calc-advice { margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
+
+  /* Beca section */
+  .beca-card {
+    background: linear-gradient(135deg, var(--mauve-light), var(--gold-light));
+    border-radius: 22px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    border: 1.5px solid rgba(201, 160, 194, 0.25);
+    animation: slideUp 0.4s ease both;
+  }
+
+  .beca-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .beca-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+  .beca-materia-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.65);
+    border-radius: 14px;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .beca-mat-name { font-weight: 500; font-size: 0.95rem; }
+  .beca-mat-prom { font-size: 1.1rem; font-weight: 700; }
+  .beca-mat-status { font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.8rem; border-radius: 20px; }
+
+  .status-ok { background: #e6f4ea; color: #2e7d32; }
+  .status-warn { background: #fff3cd; color: #856404; }
+  .status-missing { background: #f3e5f5; color: #6a1b9a; }
+
+  .beca-global {
+    margin-top: 1.25rem;
+    padding: 1.1rem;
+    background: rgba(255,255,255,0.75);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .beca-global-label { font-size: 0.85rem; color: var(--text-muted); }
+  .beca-global-val { font-size: 2rem; font-weight: 700; }
+  .beca-global-chip { font-size: 0.9rem; font-weight: 600; padding: 0.4rem 1.2rem; border-radius: 20px; }
+
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    .ponderaciones-grid { grid-template-columns: repeat(2, 1fr); }
+    .tabs { flex-direction: column; }
+    .tab-btn { text-align: center; }
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: confettiDrop 2s ease-in forwards;
+  }
+
+  @keyframes confettiDrop {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ---- sticky nav hint ---- */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 246, 240, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    margin: 0 -1.5rem 0;
+    border-bottom: 1px solid rgba(244, 167, 195, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sticky-bar .sb-name { font-family: 'Playfair Display', serif; color: var(--pink-deep); font-size: 1rem; }
+  .sticky-bar .sb-prom { font-size: 0.9rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- Welcome screen -->
+<div id="welcome-screen">
+  <div class="welcome-deco wd1">🌸</div>
+  <div class="welcome-deco wd2">✨</div>
+  <div class="welcome-deco wd3">🌷</div>
+  <div class="welcome-deco wd4">💐</div>
+  <div class="welcome-hearts">💕</div>
+  <h1 class="welcome-title">Hola, Ximena!</h1>
+  <p class="welcome-sub">Tu espacio de calificaciones personales ✨</p>
+  <button class="welcome-btn" onclick="enterApp()">Ver mis calificaciones 🌸</button>
+</div>
+
+<!-- Floating petals (JS generated) -->
+
+<!-- Main App -->
+<div id="app" style="display:none">
+  <div class="sticky-bar">
+    <span class="sb-name">✨ Ximena</span>
+    <span class="sb-prom">Prom. global: <strong id="sb-prom">—</strong></span>
+  </div>
+
+  <header class="app-header">
+    <div class="emoji-row">🌸 📚 💕</div>
+    <h1>Mis Calificaciones</h1>
+    <p>Cuida tus notas, cuida tu beca 💪</p>
+  </header>
+
+  <!-- Summary -->
+  <div class="summary-grid" id="summary-grid">
+    <div class="summary-card" style="animation-delay:0.05s">
+      <div class="icon">📊</div>
+      <div class="label">Promedio Global</div>
+      <div class="value" id="prom-global">—</div>
+    </div>
+    <div class="summary-card" style="animation-delay:0.1s">
+      <div class="icon">🎓</div>
+      <div class="label">Para exentar</div>
+      <div class="value" style="font-size:1.1rem;padding-top:0.2rem">Mín. <strong>9.0</strong></div>
+    </div>
+    <div class="summary-card" style="animation-delay:0.15s">
+      <div class="icon">⭐</div>
+      <div class="label">Para beca</div>
+      <div class="value" style="font-size:1.1rem;padding-top:0.2rem">Mín. <strong>9.0</strong></div>
+    </div>
+    <div class="summary-card" style="animation-delay:0.2s">
+      <div class="icon">✅</div>
+      <div class="label">Materias OK</div>
+      <div class="value good" id="mat-ok">0/6</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('califs')">📝 Notas</button>
+    <button class="tab-btn" onclick="showTab('necesito')">🎯 ¿Cuánto necesito?</button>
+    <button class="tab-btn" onclick="showTab('calc')">🧮 Calculadora</button>
+    <button class="tab-btn" onclick="showTab('beca')">⭐ Beca</button>
+  </div>
+
+  <!-- Calificaciones section -->
+  <div id="tab-califs" class="section active"></div>
+
+  <!-- ¿Cuánto necesito? -->
+  <div id="tab-necesito" class="section">
+    <div class="calc-wrap">
+      <div class="calc-title">🎯 ¿Cuánto necesito sacar?</div>
+      <div class="calc-sub">Captura las notas que ya tienes y te digo cuánto necesitas en los parciales que faltan para llegar a <strong>9.0</strong> (beca + exentar) ✨</div>
+
+      <div class="calc-row">
+        <label>Materia</label>
+        <select id="nec-mat" style="flex:1;min-width:150px;padding:0.5rem 0.7rem;border:1.5px solid rgba(244,167,195,0.4);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.95rem;color:var(--text);background:var(--cream);outline:none;">
+        </select>
+      </div>
+
+      <div id="nec-inputs"></div>
+
+      <div id="nec-result" style="display:none;margin-top:1.25rem"></div>
+    </div>
+  </div>
+
+  <!-- Calculadora -->
+  <div id="tab-calc" class="section">
+    <div class="calc-wrap">
+      <div class="calc-title">🧮 Calculadora de parcial</div>
+      <div class="calc-sub">¿Cuánto necesitas sacar en el examen para llegar a tu meta?</div>
+
+      <div class="calc-row">
+        <label>Materia</label>
+        <select id="calc-mat" style="flex:1;min-width:150px;padding:0.5rem 0.7rem;border:1.5px solid rgba(244,167,195,0.4);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.95rem;color:var(--text);background:var(--cream);outline:none;">
+        </select>
+      </div>
+
+      <div id="calc-inputs"></div>
+
+      <div id="calc-result-box" class="calc-result-box" style="display:none">
+        <p id="calc-result-label">Calificación actual estimada</p>
+        <div class="calc-result-big" id="calc-result-val">—</div>
+        <div class="calc-advice" id="calc-advice"></div>
+      </div>
+
+      <button onclick="calcular()" style="margin-top:1rem;width:100%;padding:0.85rem;border:none;border-radius:14px;background:linear-gradient(135deg,var(--pink-deep),var(--mauve));color:white;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 16px rgba(224,123,160,0.35)" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.style=''" >
+        Calcular ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Beca -->
+  <div id="tab-beca" class="section">
+    <div class="beca-card">
+      <div class="beca-title">⭐ Estado de Beca</div>
+      <div class="beca-sub">Necesitas mínimo 9.0 en TODAS las materias para mantener la beca</div>
+      <div id="beca-rows"></div>
+      <div class="beca-global">
+        <div>
+          <div class="beca-global-label">Promedio global actual</div>
+          <div class="beca-global-val" id="beca-prom">—</div>
+        </div>
+        <div id="beca-chip" class="beca-global-chip"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MATERIAS = [
+  {
+    id: 'nutri',
+    nombre: 'Nutriología',
+    tipo: 'teorica',
+    emoji: '🥗',
+    color: '#fce4ef',
+    ponderaciones: [
+      { key: 'examen', label: 'Examen Parcial', sub: 'Teams', pct: 30 },
+      { key: 'eval', label: 'Evaluación continua', sub: 'Presencial/Síncrona', pct: 20 },
+      { key: 'bb', label: 'Actividades', sub: 'Blackboard', pct: 50 }
+    ]
+  },
+  {
+    id: 'manejo',
+    nombre: 'Manejo Higiénico',
+    tipo: 'teorica',
+    emoji: '🧼',
+    color: '#fce4ef',
+    ponderaciones: [
+      { key: 'examen', label: 'Examen Parcial', sub: 'Teams', pct: 30 },
+      { key: 'eval', label: 'Evaluación continua', sub: 'Presencial/Síncrona', pct: 20 },
+      { key: 'bb', label: 'Actividades', sub: 'Blackboard', pct: 50 }
+    ]
+  },
+  {
+    id: 'estrategias',
+    nombre: 'Estrategias Digitales',
+    tipo: 'teorica',
+    emoji: '💻',
+    color: '#fce4ef',
+    ponderaciones: [
+      { key: 'examen', label: 'Examen Parcial', sub: 'Teams', pct: 30 },
+      { key: 'eval', label: 'Evaluación continua', sub: 'Presencial/Síncrona', pct: 20 },
+      { key: 'bb', label: 'Actividades', sub: 'Blackboard', pct: 50 }
+    ]
+  },
+  {
+    id: 'ingles',
+    nombre: 'Inglés',
+    tipo: 'ingles',
+    emoji: '🇺🇸',
+    color: '#ecdff0',
+    ponderaciones: [
+      { key: 'p1', label: 'Parcial 1', sub: '', pct: 33.3 },
+      { key: 'p2', label: 'Parcial 2', sub: '', pct: 33.3 },
+      { key: 'p3', label: 'Parcial 3', sub: '', pct: 33.4 }
+    ]
+  },
+  {
+    id: 'carnes',
+    nombre: 'Carnes y Aves',
+    tipo: 'practica',
+    emoji: '🍗',
+    color: '#f7e8d8',
+    ponderaciones: [
+      { key: 'practicas', label: 'Sesiones Prácticas', sub: 'Presenciales/Síncronas', pct: 40 },
+      { key: 'examen', label: 'Examen Parcial', sub: 'Teams', pct: 10 },
+      { key: 'bb', label: 'Actividades', sub: 'Blackboard', pct: 50 }
+    ]
+  },
+  {
+    id: 'tecnicas',
+    nombre: 'Técnicas Culinarias',
+    tipo: 'practica',
+    emoji: '🍳',
+    color: '#f7e8d8',
+    ponderaciones: [
+      { key: 'practicas', label: 'Sesiones Prácticas', sub: 'Presenciales/Síncronas', pct: 40 },
+      { key: 'examen', label: 'Examen Parcial', sub: 'Teams', pct: 10 },
+      { key: 'bb', label: 'Actividades', sub: 'Blackboard', pct: 50 }
+    ]
+  }
+];
+
+const grades = {};
+
+function getGrade(id, key) {
+  return grades[id] && grades[id][key] !== undefined ? grades[id][key] : '';
+}
+
+function setGrade(id, key, val) {
+  if (!grades[id]) grades[id] = {};
+  grades[id][key] = val === '' ? '' : parseFloat(val);
+  updateAll();
+}
+
+function calcProm(materia) {
+  const g = grades[materia.id] || {};
+  let total = 0, pctUsed = 0;
+  for (const pond of materia.ponderaciones) {
+    const v = g[pond.key];
+    if (v !== undefined && v !== '') {
+      total += (parseFloat(v) * pond.pct) / 100;
+      pctUsed += pond.pct;
+    }
+  }
+  if (pctUsed === 0) return null;
+  return pctUsed < 100 ? (total / pctUsed) * 100 : total;
+}
+
+function promColor(p) {
+  if (p === null) return '';
+  if (p >= 9) return 'good';
+  if (p >= 8) return 'warn';
+  return 'bad';
+}
+
+function chipClass(p) {
+  if (p === null) return 'chip-warn';
+  if (p >= 9) return 'chip-ok';
+  if (p >= 8) return 'chip-warn';
+  return 'chip-bad';
+}
+
+function chipText(p) {
+  if (p === null) return '⏳ Sin datos';
+  if (p >= 9) return '✅ En beca';
+  if (p >= 8) return '⚠️ Falta poco';
+  return '❗ Riesgo';
+}
+
+function renderCalifs() {
+  const cont = document.getElementById('tab-califs');
+  cont.innerHTML = '';
+  MATERIAS.forEach((mat, i) => {
+    const g = grades[mat.id] || {};
+    const prom = calcProm(mat);
+    const tipoLabel = mat.tipo === 'teorica' ? 'Teórica' : mat.tipo === 'practica' ? 'Práctica' : 'Inglés';
+    const tipoClass = mat.tipo === 'practica' ? 'tipo-practica' : 'tipo-teorica';
+
+    let pondsHtml = mat.ponderaciones.map(pond => `
+      <div class="pond-item">
+        <div class="pond-pct">${pond.pct}%</div>
+        <div class="pond-label">
+          <span>${pond.label}</span>
+          ${pond.sub ? `<span style="font-size:0.65rem;opacity:0.7">${pond.sub}</span>` : ''}
+        </div>
+        <input class="pond-input" type="number" min="0" max="10" step="0.01"
+          value="${g[pond.key] !== undefined && g[pond.key] !== '' ? g[pond.key] : ''}"
+          placeholder="0-10"
+          oninput="setGrade('${mat.id}','${pond.key}',this.value)"
+        >
+      </div>
+    `).join('');
+
+    const barW = prom !== null ? Math.min((prom / 10) * 100, 100) : 0;
+    const promStr = prom !== null ? prom.toFixed(2) : '—';
+
+    const card = document.createElement('div');
+    card.className = 'materia-card';
+    card.style.animationDelay = (i * 0.07) + 's';
+    card.innerHTML = `
+      <div class="materia-header">
+        <div class="materia-icon" style="background:${mat.color}">${mat.emoji}</div>
+        <span class="materia-name">${mat.nombre}</span>
+        <span class="materia-tipo ${tipoClass}">${tipoLabel}</span>
+      </div>
+      <div class="ponderaciones-grid">${pondsHtml}</div>
+      <div class="resultado-bar-wrap">
+        <span class="resultado-label">Promedio parcial</span>
+        <div class="bar-track"><div class="bar-fill" id="bar-${mat.id}" style="width:${barW}%"></div></div>
+        <span class="resultado-val ${promColor(prom)}" id="prom-${mat.id}">${promStr}</span>
+        <span class="chip ${chipClass(prom)}" id="chip-${mat.id}">${chipText(prom)}</span>
+      </div>
+    `;
+    cont.appendChild(card);
+  });
+}
+
+function updateAll() {
+  // Update individual proms in DOM (without full re-render to keep inputs)
+  let totalProm = 0, count = 0, okCount = 0;
+  MATERIAS.forEach(mat => {
+    const prom = calcProm(mat);
+    const el = document.getElementById('prom-' + mat.id);
+    const bar = document.getElementById('bar-' + mat.id);
+    const chip = document.getElementById('chip-' + mat.id);
+    if (el) el.textContent = prom !== null ? prom.toFixed(2) : '—';
+    if (el) el.className = 'resultado-val ' + promColor(prom);
+    if (bar) bar.style.width = (prom !== null ? Math.min((prom / 10) * 100, 100) : 0) + '%';
+    if (chip) { chip.textContent = chipText(prom); chip.className = 'chip ' + chipClass(prom); }
+    if (prom !== null) { totalProm += prom; count++; }
+    if (prom !== null && prom >= 9) okCount++;
+  });
+  const globalProm = count > 0 ? (totalProm / count).toFixed(2) : '—';
+  document.getElementById('prom-global').textContent = globalProm;
+  document.getElementById('prom-global').className = 'value ' + (count > 0 ? promColor(totalProm / count) : '');
+  document.getElementById('mat-ok').textContent = okCount + '/6';
+  document.getElementById('sb-prom').textContent = globalProm;
+
+  updateBeca();
+}
+
+function updateBeca() {
+  const cont = document.getElementById('beca-rows');
+  if (!cont) return;
+  cont.innerHTML = '';
+  let total = 0, count = 0;
+  MATERIAS.forEach(mat => {
+    const prom = calcProm(mat);
+    const promStr = prom !== null ? prom.toFixed(2) : '—';
+    let statusClass = 'status-missing', statusTxt = '⏳ Sin datos';
+    if (prom !== null) {
+      if (prom >= 9) { statusClass = 'status-ok'; statusTxt = '✅ Beca OK'; }
+      else { statusClass = 'status-warn'; statusTxt = '⚠️ Necesitas ' + (9 - prom).toFixed(2) + ' más'; }
+      total += prom; count++;
+    }
+    cont.innerHTML += `
+      <div class="beca-materia-row">
+        <span>${mat.emoji} <span class="beca-mat-name">${mat.nombre}</span></span>
+        <span class="beca-mat-prom ${prom !== null ? (prom >= 9 ? 'good' : 'warn') : ''}" style="color:${prom === null ? 'var(--text-muted)' : prom >= 9 ? '#2e7d32' : '#e8a020'}">${promStr}</span>
+        <span class="beca-mat-status ${statusClass}">${statusTxt}</span>
+      </div>
+    `;
+  });
+  const gp = count > 0 ? total / count : null;
+  document.getElementById('beca-prom').textContent = gp !== null ? gp.toFixed(2) : '—';
+  document.getElementById('beca-prom').style.color = gp !== null ? (gp >= 9 ? '#2e7d32' : '#e8a020') : 'var(--text-muted)';
+  const chip = document.getElementById('beca-chip');
+  if (gp !== null) {
+    if (gp >= 9) { chip.textContent = '🌟 ¡Vas por la beca!'; chip.style.background = '#e6f4ea'; chip.style.color = '#2e7d32'; }
+    else { chip.textContent = '💪 ¡Tú puedes!'; chip.style.background = '#fff3cd'; chip.style.color = '#856404'; }
+  } else {
+    chip.textContent = '⏳ Captura tus notas'; chip.style.background = '#f3e5f5'; chip.style.color = '#6a1b9a';
+  }
+}
+
+function buildCalcInputs() {
+  const sel = document.getElementById('calc-mat');
+  const matId = sel.value;
+  const mat = MATERIAS.find(m => m.id === matId);
+  if (!mat) return;
+  const cont = document.getElementById('calc-inputs');
+  cont.innerHTML = '';
+  mat.ponderaciones.forEach(pond => {
+    cont.innerHTML += `
+      <div class="calc-row">
+        <label>${pond.label} <span style="color:var(--text-muted);font-size:0.8rem">(${pond.pct}%)</span></label>
+        <input type="number" min="0" max="10" step="0.01" id="ci-${pond.key}" placeholder="0–10"
+          value="${grades[matId] && grades[matId][pond.key] !== '' && grades[matId][pond.key] !== undefined ? grades[matId][pond.key] : ''}">
+      </div>
+    `;
+  });
+}
+
+function calcular() {
+  const sel = document.getElementById('calc-mat');
+  const matId = sel.value;
+  const mat = MATERIAS.find(m => m.id === matId);
+  let total = 0;
+  mat.ponderaciones.forEach(pond => {
+    const v = parseFloat(document.getElementById('ci-' + pond.key)?.value);
+    if (!isNaN(v)) total += (v * pond.pct) / 100;
+  });
+  const prom = total;
+  document.getElementById('calc-result-box').style.display = 'block';
+  document.getElementById('calc-result-val').textContent = prom.toFixed(2);
+  document.getElementById('calc-result-val').style.color = prom >= 9 ? '#2e7d32' : prom >= 8 ? '#e8a020' : '#d9534f';
+  let advice = '';
+  if (prom >= 9) {
+    advice = '🌟 ¡Excelente! Vas rumbo a la beca y a exentar. ¡Sigue así!';
+    launchConfetti();
+  } else if (prom >= 8) {
+    advice = '💪 ¡Casi! Te falta ' + (9 - prom).toFixed(2) + ' puntos para llegar a 9. ¡Échale ganas!';
+  } else {
+    advice = '😅 Necesitas ' + (9 - prom).toFixed(2) + ' puntos más. ¡Tú puedes recuperarte!';
+  }
+  document.getElementById('calc-advice').textContent = advice;
+}
+
+function buildNecInputs() {
+  const sel = document.getElementById('nec-mat');
+  const matId = sel.value;
+  const mat = MATERIAS.find(m => m.id === matId);
+  if (!mat) return;
+  const cont = document.getElementById('nec-inputs');
+  const res = document.getElementById('nec-result');
+  res.style.display = 'none';
+  cont.innerHTML = '';
+
+  // For materias teoricas/practicas we work on ponderaciones (examen, eval, bb / practicas, examen, bb)
+  // The idea: user fills the ones they already know, blanks = unknown, we solve for unknowns
+  cont.innerHTML += `<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem">
+    Llena las notas que <strong>ya tienes</strong> y deja en blanco las que aún no tienes 👇
+  </p>`;
+
+  mat.ponderaciones.forEach(pond => {
+    cont.innerHTML += `
+      <div class="calc-row">
+        <label>${pond.label} <span style="color:var(--text-muted);font-size:0.8rem">(${pond.pct}%)</span></label>
+        <input type="number" min="0" max="10" step="0.01" id="ni-${pond.key}" placeholder="vacío = desconocida"
+          style="width:140px;padding:0.5rem 0.7rem;border:1.5px solid rgba(244,167,195,0.4);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;text-align:center;color:var(--text);background:var(--cream);outline:none;"
+          value="">
+      </div>
+    `;
+  });
+
+  cont.innerHTML += `
+    <button onclick="calcNecesito()" style="margin-top:1rem;width:100%;padding:0.85rem;border:none;border-radius:14px;background:linear-gradient(135deg,var(--pink-deep),var(--mauve));color:white;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(224,123,160,0.35)">
+      Calcular lo que necesito 🎯
+    </button>
+  `;
+}
+
+function calcNecesito() {
+  const sel = document.getElementById('nec-mat');
+  const matId = sel.value;
+  const mat = MATERIAS.find(m => m.id === matId);
+  const res = document.getElementById('nec-result');
+
+  const known = [], unknown = [];
+  let knownTotal = 0, unknownPct = 0;
+
+  mat.ponderaciones.forEach(pond => {
+    const v = parseFloat(document.getElementById('ni-' + pond.key)?.value);
+    if (!isNaN(v) && document.getElementById('ni-' + pond.key).value.trim() !== '') {
+      known.push({ ...pond, val: v });
+      knownTotal += (v * pond.pct) / 100;
+    } else {
+      unknown.push(pond);
+      unknownPct += pond.pct;
+    }
+  });
+
+  res.style.display = 'block';
+
+  if (unknown.length === 0) {
+    const prom = knownTotal;
+    const color = prom >= 9 ? '#2e7d32' : prom >= 8 ? '#e8a020' : '#d9534f';
+    res.innerHTML = `
+      <div style="background:var(--pink-light);border-radius:16px;padding:1.25rem;border:1.5px solid rgba(244,167,195,0.3)">
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.3rem">Promedio final con todo capturado</p>
+        <div style="font-size:2.2rem;font-weight:700;color:${color}">${prom.toFixed(2)}</div>
+        <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--text-muted)">${prom >= 9 ? '🌟 ¡Ya tienes la beca y exentas!' : '😬 No alcanzas el 9. Te faltaron ' + (9 - prom).toFixed(2) + ' puntos.'}</p>
+      </div>`;
+    return;
+  }
+
+  if (unknownPct === 0) return;
+
+  // Need: knownTotal + (x * unknownPct / 100) = 9  => x = (9 - knownTotal) * 100 / unknownPct
+  const needed = (9 - knownTotal) * 100 / unknownPct;
+
+  let html = '';
+  if (needed > 10) {
+    html = `
+      <div style="background:#fde8e8;border-radius:16px;padding:1.25rem;border:1.5px solid rgba(217,83,79,0.2)">
+        <p style="font-size:1rem;font-weight:600;color:#c62828;margin-bottom:0.5rem">😔 Ya no es posible llegar al 9</p>
+        <p style="font-size:0.9rem;color:#c62828">Necesitarías un <strong>${needed.toFixed(2)}</strong> en lo que falta, pero el máximo es 10. 
+        ${known.length > 0 ? 'Con lo que ya tienes la nota más alta que puedes sacar es <strong>' + (knownTotal + unknownPct / 10).toFixed(2) + '</strong>.' : ''}</p>
+      </div>`;
+  } else if (needed < 0) {
+    html = `
+      <div style="background:#e6f4ea;border-radius:16px;padding:1.25rem;border:1.5px solid rgba(46,125,50,0.2)">
+        <p style="font-size:1rem;font-weight:600;color:#2e7d32;margin-bottom:0.5rem">🌟 ¡Ya la llevas! Aunque saques 0 en lo que falta...</p>
+        <p style="font-size:0.9rem;color:#2e7d32">Con lo que tienes ya superas el 9. ¡Pero échale ganas igual! 💪</p>
+      </div>`;
+  } else {
+    const necColor = needed <= 7 ? '#2e7d32' : needed <= 8.5 ? '#e8a020' : '#c62828';
+    const necEmoji = needed <= 7 ? '😊' : needed <= 8.5 ? '💪' : '😤';
+    const necMsg = needed <= 7 ? '¡Está muy alcanzable!' : needed <= 8.5 ? '¡Con esfuerzo lo logras!' : '¡Va a estar difícil pero tú puedes!';
+
+    let unknownRows = unknown.map(p => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.8rem;background:rgba(255,255,255,0.7);border-radius:10px;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.4rem">
+        <span style="font-size:0.9rem;color:var(--text)">${p.label} <span style="color:var(--text-muted);font-size:0.8rem">(${p.pct}%)</span></span>
+        <span style="font-size:1.25rem;font-weight:700;color:${necColor}">${needed.toFixed(2)}</span>
+      </div>
+    `).join('');
+
+    html = `
+      <div style="background:var(--mauve-light);border-radius:16px;padding:1.25rem;border:1.5px solid rgba(201,160,194,0.3)">
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.4rem">Para llegar a <strong>9.0</strong> (beca + exentar), necesitas en lo que falta:</p>
+        ${unknownRows}
+        <div style="margin-top:0.75rem;padding:0.75rem;background:rgba(255,255,255,0.6);border-radius:10px">
+          <p style="font-size:0.9rem;color:var(--text-muted)">${necEmoji} ${necMsg}</p>
+          ${known.length > 0 ? `<p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem">Con lo que ya tienes llevas <strong>${knownTotal.toFixed(2)}</strong> puntos acumulados de los ${(100 - unknownPct)}% evaluado.</p>` : ''}
+        </div>
+      </div>`;
+  }
+  res.innerHTML = html;
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'beca') updateBeca();
+  if (tab === 'calc') buildCalcInputs();
+  if (tab === 'necesito') buildNecInputs();
+}
+
+function enterApp() {
+  document.getElementById('welcome-screen').classList.add('fade-out');
+  setTimeout(() => {
+    document.getElementById('welcome-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  }, 800);
+  launchPetals();
+}
+
+function launchPetals() {
+  const emojis = ['🌸', '🌷', '✨', '💕', '🌺', '💐'];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (4 + Math.random() * 5) + 's';
+    el.style.animationDelay = (Math.random() * 3) + 's';
+    el.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+  }
+}
+
+function launchConfetti() {
+  const colors = ['#f4a7c3', '#c9a0c2', '#d4a574', '#f9d0de', '#e07ba0'];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = '-20px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+    el.style.animationDelay = (Math.random() * 0.5) + 's';
+    el.style.transform = 'rotate(' + Math.random() * 180 + 'deg)';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+// Init calc select
+function initCalcSelect() {
+  const sel = document.getElementById('calc-mat');
+  const necSel = document.getElementById('nec-mat');
+  MATERIAS.forEach(mat => {
+    const opt = document.createElement('option');
+    opt.value = mat.id;
+    opt.textContent = mat.emoji + ' ' + mat.nombre;
+    sel.appendChild(opt);
+
+    const opt2 = opt.cloneNode(true);
+    necSel.appendChild(opt2);
+  });
+  sel.onchange = buildCalcInputs;
+  necSel.onchange = buildNecInputs;
+}
+
+// Boot
+renderCalifs();
+initCalcSelect();
+updateAll();
+</script>
+</body>
+</html>
